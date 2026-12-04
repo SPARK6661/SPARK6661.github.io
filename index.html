@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prathmesh Andhale | Data Analyst Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:#050505;color:#f2f2f2;font:16px/1.6 Inter,sans-serif}
+main,nav{max-width:1080px;margin:auto;padding:0 20px}
+a{color:inherit}nav{display:flex;justify-content:space-between;padding-block:20px;gap:12px;flex-wrap:wrap}nav a{text-decoration:none;margin-left:16px}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05}
+h1{font-size:clamp(3.2rem,10vw,7.5rem)}h2{font-size:clamp(2rem,6vw,3.5rem);margin-bottom:24px}h3{font-size:1.6rem;margin:8px 0}
+.acc{color:#c8ff2e}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center;padding:30px 0}
+.hero img{width:100%;border-radius:20px;filter:grayscale(1);transition:.4s}.hero img:hover{filter:none}
+.btn{display:inline-block;border:1px solid #f2f2f2;border-radius:99px;padding:10px 22px;margin:16px 10px 0 0;text-decoration:none;font-weight:600}
+.btn:first-child{background:#c8ff2e;border-color:#c8ff2e;color:#000}
+section{padding:56px 0;border-top:1px solid #222}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:#101010;border:1px solid #262626;border-radius:18px;padding:24px;transition:.2s}.card:hover{border-color:#c8ff2e;transform:translateY(-4px)}
+.card img{width:100%;border-radius:10px;margin-bottom:12px}
+.chips span{display:inline-block;border:1px solid #333;border-radius:99px;padding:7px 16px;margin:0 8px 10px 0}
+ul{padding-left:20px}footer{padding:40px 0;color:#999}
+@media(max-width:720px){.hero,.grid{grid-template-columns:1fr}}
+</style></head><body>
+<nav><b id="brand"></b><div><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+<main>
+<div class="hero"><div><h1 id="name"></h1><h3 class="acc" id="role"></h3><p id="tagline"></p><div class="links"></div></div><img id="photo" alt="Portrait"></div>
+<section id="work"><h2>Selected <span class="acc">work</span></h2><div class="grid" id="projects"></div></section>
+<section id="skills"><h2>Skills</h2><div class="chips" id="chips"></div></section>
+<section><h2>Learning <span class="acc">now</span></h2><p id="learning"></p></section>
+<section><h2>Certificates</h2><ul id="certs"></ul></section>
+<section id="contact"><h2>Let's <span class="acc">talk</span></h2><p>Open to Data Analyst internships and entry-level roles.</p><div class="links"></div></section>
+<footer id="foot"></footer>
+</main>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id),D=DATA;
+$('brand').textContent=$('foot').textContent=D.name;
+$('name').innerHTML=D.name.split(' ').join('<br>');
+for(const k of ['role','tagline','learning'])$(k).textContent=D[k];
+$('photo').src=D.photo;
+const links=[['View work','#work'],['LinkedIn',D.linkedin],['GitHub',D.github],['Email',D.email&&'mailto:'+D.email],['Resume',D.resume]].filter(l=>l[1]).map(l=>`<a class="btn" href="${l[1]}">${l[0]}</a>`).join('');
+document.querySelectorAll('.links').forEach(e=>e.innerHTML=links);
+$('projects').innerHTML=D.projects.map(p=>`<article class="card">${p.image?`<img src="${p.image}" alt="${p.title}">`:''}<b class="acc">${p.tool}</b><h3>${p.title}</h3><p>${p.text}</p>${p.link?`<a class="btn" href="${p.link}">Open project</a>`:''}</article>`).join('');
+$('chips').innerHTML=D.skills.map(s=>`<span>${s}</span>`).join('');
+$('certs').innerHTML=D.certificates.map(s=>`<li>${s}</li>`).join('');
+</script></body></html>
